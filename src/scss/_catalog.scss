@@ -171,11 +171,12 @@
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
-    gap: 0.125rem;
-    min-height: $tab-height;
-    padding: clamp(0.875rem, 1.5vw, 1.125rem);
+    gap: fp(10);
+    min-height: fp(46);
+    height: fp(46);
+    padding: fp(10) fp(20);
     border: 1px solid transparent;
-    border-radius: $radius-tab;
+    border-radius: fp(4);
     background: transparent;
     font-family: inherit;
     font-size: $font-size-tab;
@@ -196,12 +197,6 @@
     }
 
     &--active {
-      gap: fp(10);
-      min-height: fp(46);
-      height: fp(46);
-      padding: fp(10) fp(20);
-      border-width: 1px;
-      border-radius: fp(4);
       border-color: $color-accent;
       color: $color-accent;
     }
