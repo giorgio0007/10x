@@ -106,6 +106,21 @@ const renderCards = (courses) => {
   updateLoadMore(courses.length, visibleCourses.length);
 };
 
+const appendNewCards = (courses) => {
+  const visibleCourses = getVisibleCourses(courses);
+  const existingIds = new Set(
+    [...elements.grid.children].map((card) => card.dataset.id)
+  );
+
+  visibleCourses.forEach((course) => {
+    if (!existingIds.has(String(course.id))) {
+      elements.grid.append(createCardElement(course));
+    }
+  });
+
+  updateLoadMore(courses.length, visibleCourses.length);
+};
+
 const animateCardsUpdate = (courses) => {
   const existingCards = [...elements.grid.children];
   const visibleCourses = getVisibleCourses(courses);
@@ -174,7 +189,7 @@ const initSearch = () => {
 const initLoadMore = () => {
   elements.loadMoreBtn.addEventListener('click', () => {
     state.showAll = true;
-    applyFilters();
+    appendNewCards(filterCourses());
   });
 };
 
