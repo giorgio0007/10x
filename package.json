@@ -1,0 +1,14 @@
+{
+  "name": "marketplace-catalog",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Карточный каталог курсов",
+  "scripts": {
+    "build:css": "sass src/scss/main.scss dist/css/main.css --style=compressed",
+    "watch:css": "sass src/scss/main.scss dist/css/main.css --watch",
+    "build": "npm run build:css"
+  },
+  "devDependencies": {
+    "sass": "^1.77.0"
+  }
+}

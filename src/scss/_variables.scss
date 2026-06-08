@@ -1,0 +1,71 @@
+// Design tokens from 10x.svg (1920px artboard)
+
+$design-width: 1920;
+
+@function fp($px) {
+  @return clamp(#{$px * 0.45}px, #{($px / $design-width) * 100}vw, #{$px}px);
+}
+
+// Colors
+$color-white: #ffffff;
+$color-text: #1e212c;
+$color-text-secondary: #424551;
+$color-text-muted: #9a9ca5;
+$color-text-author: #787a80;
+
+$color-accent: #ff3f3a;
+$color-price: #ff4242;
+$color-yellow: #ffcf2d;
+
+$color-border: #e5e8ed;
+$color-border-input: #d7dadd;
+
+$color-badge-marketing: #03cea4;
+$color-badge-management: #5a87fc;
+$color-badge-hr: #f89828;
+$color-badge-design: #f52f6e;
+$color-badge-development: #7772f1;
+
+$color-shadow: rgba(30, 33, 44, 0.04);
+$color-shadow-hover: rgba(30, 33, 44, 0.08);
+
+// Typography
+$font-family: 'Lato', 'Lato Fallback', system-ui, sans-serif;
+
+$font-size-label: clamp(0.75rem, 0.68rem + 0.25vw, 1rem);
+$font-size-title: clamp(2rem, 1.2rem + 2.5vw, 2.875rem);
+$font-size-tab: clamp(0.875rem, 0.82rem + 0.2vw, 1rem);
+$font-size-card-title: clamp(1rem, 0.92rem + 0.25vw, 1.125rem);
+$font-size-card-footer: clamp(0.875rem, 0.82rem + 0.2vw, 1.125rem);
+$font-size-badge: clamp(0.6875rem, 0.64rem + 0.15vw, 0.75rem);
+$font-size-filter-count: clamp(0.5625rem, 0.521vw, 0.625rem);
+
+$font-weight-regular: 400;
+$font-weight-bold: 700;
+$font-weight-black: 900;
+
+$line-height-tight: 1.2;
+$line-height-base: 1.5;
+
+// Layout (1920px → fluid)
+$content-max: 76.875rem;
+$side-padding: clamp(1rem, 8.9vw, 21.5625rem);
+$grid-gap: clamp(1rem, 1.56vw, 1.875rem);
+$card-min: clamp(16.5rem, 20vw, 24.375rem);
+
+// Component sizes
+$radius-card: 0.25rem;
+$radius-input: 0.21875rem;
+$radius-badge: 0.25rem;
+$radius-tab: 0.21875rem;
+
+$search-height: clamp(2.5rem, 2.24vw, 2.6875rem);
+$search-width: clamp(12rem, 16.35vw, 19.625rem);
+$tab-height: clamp(2.5rem, 2.34vw, 2.8125rem);
+
+$card-image-ratio: 0.6153846154;
+
+// Transitions
+$transition-fast: 150ms ease;
+$transition-base: 250ms ease;
+$transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);

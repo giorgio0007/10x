@@ -1,0 +1,441 @@
+@use 'sass:color';
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.page {
+  position: relative;
+  overflow-x: clip;
+  background-color: $color-white;
+
+  &__container {
+    width: min(calc(100% - #{$side-padding} * 2), #{$content-max});
+    margin-inline: auto;
+  }
+
+  &__header {
+    position: relative;
+    z-index: 1;
+    padding-top: clamp(3rem, 2.3vw, 5.625rem);
+  }
+
+  &__main {
+    position: relative;
+    z-index: 1;
+    padding-bottom: clamp(3rem, 5.5vw, 6.875rem);
+  }
+
+  &__decor {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+    max-width: none;
+
+    &--dotted {
+      top: clamp(22.5px, 2.6041666667vw, 50px);
+      left: clamp(811.35px, 91.50625vw, 1803px);
+      width: clamp(75.35px, 8.447917vw, 229px);
+      height: clamp(47.25px, 9.46875vw, 184px);
+    }
+
+    &--chevrons-left {
+      top: fp(687);
+      left: fp(56);
+      width: fp(83);
+      height: fp(44);
+    }
+
+    &--chevrons-right {
+      top: fp(1105);
+      left: fp(1763);
+      width: fp(85);
+      height: fp(85);
+    }
+  }
+}
+
+.header {
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(0.5rem, 0.78vw, 0.9375rem);
+    margin-bottom: clamp(2.5rem, 4.1vw, 7.125rem);
+    text-align: center;
+  }
+
+  &__label {
+    font-size: $font-size-label;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-tight;
+    letter-spacing: 0.064em;
+    text-transform: uppercase;
+    color: $color-text-secondary;
+  }
+
+  &__title {
+    font-size: $font-size-title;
+    font-weight: $font-weight-black;
+    line-height: $line-height-tight;
+    color: $color-text;
+  }
+}
+
+.catalog {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 3.14vw, 3.875rem);
+
+  &__toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: $grid-gap;
+
+    @media (min-width: 64rem) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  &__filters {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  &__search {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: $search-width;
+
+    @media (min-width: 64rem) {
+      width: $search-width;
+    }
+  }
+
+  &__grid {
+    @include fluid-grid;
+
+    .card {
+      height: 100%;
+    }
+
+    &--hidden {
+      display: none;
+    }
+  }
+
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(0.5rem, 0.78vw, 0.9375rem);
+    padding: clamp(2rem, 5vw, 4rem);
+    text-align: center;
+
+    &--hidden {
+      display: none;
+    }
+  }
+
+  &__empty-title {
+    font-size: $font-size-card-title;
+    font-weight: $font-weight-bold;
+    color: $color-text;
+  }
+
+  &__empty-text {
+    font-size: $font-size-tab;
+    color: $color-text-author;
+  }
+
+  &__more {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(0.5rem, 1vw, 1.25rem);
+
+    &--hidden {
+      display: none;
+    }
+  }
+}
+
+.filters {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: clamp(1rem, 1vw, 3.25rem);
+  overflow-x: auto;
+  padding-block: 0.125rem;
+  @include hide-scrollbar;
+
+  &__btn {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.125rem;
+    min-height: $tab-height;
+    padding: clamp(0.875rem, 1.5vw, 1.125rem);
+    border: 1px solid transparent;
+    border-radius: $radius-tab;
+    background: transparent;
+    font-family: inherit;
+    font-size: $font-size-tab;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-tight;
+    color: $color-text-muted;
+    white-space: nowrap;
+    transition:
+      color $transition-fast,
+      border-color $transition-fast;
+
+    @include focus-ring;
+
+    @media (hover: hover) {
+      &:hover:not(.filters__btn--active) {
+        color: $color-text-secondary;
+      }
+    }
+
+    &--active {
+      gap: fp(10);
+      min-height: fp(46);
+      height: fp(46);
+      padding: fp(10) fp(20);
+      border-width: 1px;
+      border-radius: fp(4);
+      border-color: $color-accent;
+      color: $color-accent;
+    }
+  }
+
+  &__count {
+    min-width: fp(6);
+    height: fp(15);
+    font-size: $font-size-filter-count;
+    font-weight: $font-weight-black;
+    line-height: 0.5;
+    text-align: center;
+    color: $color-text-muted;
+    vertical-align: super;
+
+    .filters__btn--active & {
+      color: $color-accent;
+    }
+  }
+}
+
+.search {
+  position: relative;
+
+  &__input {
+    width: 100%;
+    height: $search-height;
+    padding: 0 clamp(2.25rem, 2.5vw, 2.75rem) 0 clamp(0.875rem, 1vw, 1rem);
+    border: 1px solid $color-border-input;
+    border-radius: $radius-input;
+    background-color: $color-white;
+    font-size: $font-size-tab;
+    line-height: $line-height-tight;
+    color: $color-text;
+    transition: border-color $transition-fast;
+
+    &::placeholder {
+      color: $color-text-muted;
+    }
+
+    &:hover {
+      border-color: color.adjust($color-border-input, $lightness: -6%);
+    }
+
+    @include focus-ring;
+
+    &:focus-visible {
+      border-color: $color-accent;
+    }
+  }
+
+  &__icon {
+    position: absolute;
+    top: 50%;
+    right: clamp(0.875rem, 1vw, 1rem);
+    transform: translateY(-50%);
+    width: 1rem;
+    height: 1rem;
+    pointer-events: none;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 1;
+  transform: translateY(0);
+  @include card-border;
+  background-color: $color-white;
+  transition:
+    transform $transition-base,
+    box-shadow $transition-base,
+    border-color $transition-base;
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-0.125rem);
+      border-color: color.adjust($color-border, $lightness: -4%);
+      box-shadow: 0 0.75rem 2rem $color-shadow-hover;
+    }
+  }
+
+  &--enter {
+    animation: card-enter $transition-slow forwards;
+  }
+
+  &--leave {
+    animation: card-leave $transition-base forwards;
+    pointer-events: none;
+  }
+
+  &__media {
+    position: relative;
+    aspect-ratio: 390 / 240;
+    overflow: hidden;
+    @include ripple-bg;
+  }
+
+  &__image {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: clamp(1rem, 1.25vw, 1.5rem);
+  }
+
+  &__badge {
+    align-self: flex-start;
+    padding: 0.1875rem 0.5625rem;
+    border-radius: $radius-badge;
+    font-size: $font-size-badge;
+    font-weight: $font-weight-bold;
+    line-height: 1.35;
+    color: $color-white;
+
+    &--marketing {
+      background-color: $color-badge-marketing;
+    }
+
+    &--management {
+      background-color: $color-badge-management;
+    }
+
+    &--hr {
+      background-color: $color-badge-hr;
+    }
+
+    &--design {
+      background-color: $color-badge-design;
+    }
+
+    &--development {
+      background-color: $color-badge-development;
+    }
+  }
+
+  &__title {
+    margin-top: clamp(0.625rem, 0.83vw, 1rem);
+    min-height: calc(#{$font-size-card-title} * #{$line-height-base} * 2);
+    font-size: $font-size-card-title;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-base;
+    color: $color-text;
+    @include truncate(2);
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+  }
+
+  &__price {
+    font-size: $font-size-card-footer;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-tight;
+    color: $color-price;
+  }
+
+  &__divider {
+    width: 1px;
+    height: 1rem;
+    background-color: $color-text-author;
+    opacity: 0.7;
+  }
+
+  &__author {
+    font-size: $font-size-card-footer;
+    line-height: $line-height-tight;
+    color: $color-text-author;
+    @include truncate(1);
+  }
+}
+
+.load-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: $font-size-tab;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  color: $color-text-secondary;
+  cursor: pointer;
+  transition: color $transition-fast;
+
+  @include focus-ring;
+
+  @media (hover: hover) {
+    &:hover {
+      color: $color-text;
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.625rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes card-leave {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-0.375rem);
+  }
+}

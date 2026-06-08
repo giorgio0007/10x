@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Our online courses catalog" />
+    <title>Our online courses</title>
+    <link
+      rel="preload"
+      href="assets/fonts/lato-regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/lato-bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/lato-black.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="dist/css/main.css" />
+  </head>
+  <body class="page">
+    <img
+      class="page__decor page__decor--dotted"
+      src="assets/icons/dotted.svg"
+      alt=""
+      width="143"
+      height="105"
+      aria-hidden="true"
+    />
+    <img
+      class="page__decor page__decor--chevrons-left"
+      src="assets/icons/chevrons-l.svg"
+      alt=""
+      width="83"
+      height="44"
+      aria-hidden="true"
+    />
+    <img
+      class="page__decor page__decor--chevrons-right"
+      src="assets/icons/chevrons-r.svg"
+      alt=""
+      width="85"
+      height="85"
+      aria-hidden="true"
+    />
+
+    <header class="page__header header">
+      <div class="page__container header__inner">
+        <p class="header__label">Enjoy your studying!</p>
+        <h1 class="header__title">Our online courses</h1>
+      </div>
+    </header>
+
+    <main class="page__main">
+      <div class="page__container">
+        <section class="catalog" aria-label="Courses catalog">
+          <div class="catalog__toolbar">
+            <div
+              class="catalog__filters filters"
+              role="tablist"
+              aria-label="Filter by category"
+            ></div>
+
+            <div class="catalog__search search">
+              <label class="search__label visually-hidden" for="catalog-search">
+                Search course
+              </label>
+              <input
+                class="search__input"
+                id="catalog-search"
+                type="search"
+                name="search"
+                placeholder="Search course..."
+                autocomplete="off"
+              />
+              <img
+                class="search__icon"
+                src="assets/icons/search.svg"
+                alt=""
+                width="16"
+                height="16"
+                aria-hidden="true"
+              />
+            </div>
+          </div>
+
+          <ul class="catalog__grid" data-catalog-grid></ul>
+
+          <div class="catalog__empty catalog__empty--hidden" data-catalog-empty>
+            <p class="catalog__empty-title">No courses found</p>
+            <p class="catalog__empty-text">
+              Try another search query or category
+            </p>
+          </div>
+
+          <div class="catalog__more" data-catalog-more>
+            <button class="load-more" type="button">
+              <img
+                class="load-more__icon"
+                src="assets/icons/load-more.svg"
+                alt=""
+                width="24"
+                height="24"
+                aria-hidden="true"
+              />
+              <span class="load-more__text">Load more</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="src/js/main.js"></script>
+  </body>
+</html>
