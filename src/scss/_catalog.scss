@@ -4,7 +4,7 @@
 
 .page {
   position: relative;
-  overflow-x: clip;
+  overflow-x: hidden;
   background-color: $color-white;
 
   &__container {
@@ -24,17 +24,24 @@
     padding-bottom: clamp(3rem, 5.5vw, 6.875rem);
   }
 
+  &__decor-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
   &__decor {
     position: absolute;
-    pointer-events: none;
     user-select: none;
     max-width: none;
 
     &--dotted {
-      top: clamp(22.5px, 2.6041666667vw, 50px);
-      left: clamp(811.35px, 91.50625vw, 1803px);
-      width: clamp(75.35px, 8.447917vw, 229px);
-      height: clamp(47.25px, 9.46875vw, 184px);
+      top: fp(50);
+      right: fp(-112);
+      width: fp(229);
+      height: fp(184);
     }
 
     &--chevrons-left {
@@ -46,7 +53,7 @@
 
     &--chevrons-right {
       top: fp(1105);
-      left: fp(1763);
+      right: fp(72);
       width: fp(85);
       height: fp(85);
     }
@@ -87,29 +94,21 @@
 
   &__toolbar {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
     gap: $grid-gap;
-
-    @media (min-width: 64rem) {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-    }
   }
 
   &__filters {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     min-width: 0;
+    max-width: 100%;
   }
 
   &__search {
     flex: 0 0 auto;
-    width: 100%;
-    max-width: $search-width;
-
-    @media (min-width: 64rem) {
-      width: $search-width;
-    }
+    width: min(100%, $search-width);
+    margin-inline-start: auto;
   }
 
   &__grid {
@@ -161,8 +160,8 @@
 
 .filters {
   display: flex;
-  flex-wrap: nowrap;
-  gap: clamp(1rem, 1vw, 3.25rem);
+  flex-wrap: wrap;
+  gap: clamp(1rem, 0.63vw, 3.25rem);
   overflow-x: auto;
   padding-block: 0.125rem;
   @include hide-scrollbar;
@@ -237,8 +236,10 @@
       color: $color-text-muted;
     }
 
-    &:hover {
-      border-color: color.adjust($color-border-input, $lightness: -6%);
+    @media (hover: hover) {
+      &:hover {
+        border-color: color.adjust($color-border-input, $lightness: -6%);
+      }
     }
 
     @include focus-ring;
